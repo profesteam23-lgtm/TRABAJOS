@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciberseguridad y Huella Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1f2937;
+            padding: 2rem;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background shapes */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.7;
+            border-radius: 50%;
+            animation: moveShapes 15s infinite ease-in-out;
+        }
+
+        body::before {
+            background: #e0f2fe;
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #fce7f3;
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -7.5s;
+        }
+
+        @keyframes moveShapes {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20vw, 15vh) scale(1.1); }
+            50% { transform: translate(-15vw, -10vh) scale(0.9); }
+            75% { transform: translate(10vw, -20vh) scale(1.2); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            color: #1e40af;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .section-title .icon {
+            font-size: 2.5rem;
+        }
+        .card {
+            background-color: #eff6ff; /* Nuevo color de fondo azul claro */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: #dbeafe; /* Nuevo color de fondo al pasar el cursor */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .card-content {
+            display: none;
+            margin-top: 1rem;
+            color: #4b5563;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease-in-out;
+            text-align: left;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .icon-svg {
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-center text-blue-800 mb-4">
+            Ciberseguridad y Tu Huella Digital
+        </h1>
+        <p class="text-center text-lg md:text-xl text-gray-600 mb-8">
+            Descubre cómo proteger tus datos, dispositivos y tu privacidad en el mundo digital.
+        </p>
+
+        <!-- Sección: Concepto de Huella Digital -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">👣</span> Tu Huella Digital
+            </h2>
+            <div class="text-center text-gray-700 max-w-2xl mx-auto leading-relaxed mb-6">
+                Tu huella digital es el rastro de datos que dejas cuando utilizas internet. Cada vez que publicas una foto, envías un mensaje, o incluso das un "me gusta", contribuyes a tu huella digital. Es importante ser consciente de este rastro, ya que puede ser consultado por otras personas, empresas o incluso futuros empleadores.
+            </div>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('huella1')">
+                    <svg class="icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4.53 4.53 0 00-4.53 4.53V10.5h9v-1.616c0-2.493-2.037-4.53-4.53-4.53z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 10.5h-10.5c-1.104 0-2 0.896-2 2v6c0 1.104 0.896 2 2 2h10.5c1.104 0 2-0.896 2-2v-6c0-1.104-0.896-2-2-2z" />
+                    </svg>
+                    <div class="card-title">Piensa Antes de Publicar</div>
+                    <div class="card-subtitle">Tu rastro digital puede ser permanente.</div>
+                    <div class="card-content" id="huella1">
+                        **Caso real:** Compartir fotos de tu casa o etiquetas de tu ubicación puede dar a los ciberdelincuentes la información que necesitan. Un caso común es el de los robos que ocurren cuando los ladrones saben que los dueños están de vacaciones, gracias a sus publicaciones en redes sociales.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('huella2')">
+                    <svg class="icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c1.657 0 3 1.343 3 3v2a3 3 0 01-3 3m-3-3a3 3 0 116 0" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12h-18" />
+                    </svg>
+                    <div class="card-title">Configura tu Privacidad</div>
+                    <div class="card-subtitle">Controla quién ve tu información.</div>
+                    <div class="card-content" id="huella2">
+                        **Caso real:** Las redes sociales te permiten controlar quién ve tus fotos y publicaciones. Si tu perfil es público, cualquiera puede ver lo que compartes. Es mejor usar la configuración de privacidad para que solo tus amigos o familiares puedan ver tu contenido.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Escenarios de Riesgo -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">⚠️</span> Escenarios de Riesgos
+            </h2>
+            <div class="text-center text-gray-700 max-w-2xl mx-auto leading-relaxed mb-6">
+                En el mundo digital, existen amenazas que buscan obtener tu información o dañar tus dispositivos. Aquí te mostramos algunos de los riesgos más comunes y cómo identificarlos.
+            </div>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('riesgo1')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Phishing" alt="Icono de un correo de phishing" class="rounded-full mb-4">
+                    <div class="card-title">Phishing</div>
+                    <div class="card-subtitle">Correos o mensajes fraudulentos.</div>
+                    <div class="card-content" id="riesgo1">
+                        **Caso real:** Recibes un correo de tu "banco" pidiéndote que actualices tu contraseña haciendo clic en un enlace. El correo tiene errores de ortografía y el enlace te lleva a una página que no es la oficial. Si introduces tus datos, los estafadores los robarán.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('riesgo2')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Malware" alt="Icono de un virus informático" class="rounded-full mb-4">
+                    <div class="card-title">Malware</div>
+                    <div class="card-subtitle">Software dañino en tu dispositivo.</div>
+                    <div class="card-content" id="riesgo2">
+                        **Caso real:** Descargas un archivo que parece un juego, pero en realidad es un programa malicioso que podría robar tus contraseñas y datos personales. Un antivirus es tu "policía digital" que escanea y bloquea estas amenazas antes de que infecten tu dispositivo.
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="card" onclick="toggleContent('riesgo3')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Ciberacoso" alt="Icono de una persona acosada" class="rounded-full mb-4">
+                    <div class="card-title">Ciberacoso</div>
+                    <div class="card-subtitle">Agresión en el mundo digital.</div>
+                    <div class="card-content" id="riesgo3">
+                        **Caso real:** Si recibes mensajes amenazantes o alguien te molesta en línea de forma persistente. Es fundamental no responder y bloquear al usuario, para luego reportar el incidente a un adulto de confianza.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Ciberseguridad -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">🔒</span> Ciberseguridad: Medidas de Protección
+            </h2>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('seguridad1')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Contraseña+Segura" alt="Icono de un candado de seguridad" class="rounded-full mb-4">
+                    <div class="card-title">Contraseñas Fuertes</div>
+                    <div class="card-subtitle">Crea una clave única y compleja.</div>
+                    <div class="card-content" id="seguridad1">
+                        **Caso real:** Un caso común es usar tu fecha de nacimiento o el nombre de tu mascota. Si un hacker consigue esta información de tus redes sociales, ¡tu cuenta está en peligro! Usa una combinación aleatoria de letras, números y símbolos. Lo ideal es que cada cuenta tenga una contraseña única para evitar que un robo de datos afecte a todas tus plataformas.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('seguridad2')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Actualización" alt="Icono de un teléfono con una flecha de actualización" class="rounded-full mb-4">
+                    <div class="card-title">Actualizaciones y Parches</div>
+                    <div class="card-subtitle">Mantén tu software al día.</div>
+                    <div class="card-content" id="seguridad2">
+                        **Caso real:** Imagina que tu teléfono tiene una pequeña grieta de seguridad que permite la entrada a un virus. Los desarrolladores de software descubren esta grieta y envían una actualización que la sella. Si no actualizas, el hueco sigue abierto, dejando tu dispositivo vulnerable.
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="card" onclick="toggleContent('seguridad3')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Autenticación+2FA" alt="Icono de un teléfono con un candado" class="rounded-full mb-4">
+                    <div class="card-title">Autenticación de Dos Factores (2FA)</div>
+                    <div class="card-subtitle">Una capa extra de seguridad.</div>
+                    <div class="card-content" id="seguridad3">
+                        **Caso real:** Un estafador consigue tu contraseña de correo electrónico a través de una página de *phishing*. Sin la Autenticación de Dos Factores (2FA) podría entrar fácilmente. Con 2FA, el sistema le pedirá un código enviado a tu teléfono, lo que frustra el ataque y protege tu cuenta.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Herramientas -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">🛠️</span> Herramientas de Protección
+            </h2>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('herramientas1')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Gestor+de+Contraseñas" alt="Icono de una llave" class="rounded-full mb-4">
+                    <div class="card-title">Gestores de Contraseñas</div>
+                    <div class="card-subtitle">Recuerda solo una clave.</div>
+                    <div class="card-content" id="herramientas1">
+                        **Caso real:** En lugar de tener que recordar contraseñas únicas y complejas para tus 20 cuentas en línea, un gestor como **LastPass** o **1Password** las crea y almacena de forma segura por ti. Solo necesitas recordar una "llave maestra" para acceder a todas.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('herramientas2')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Antivirus" alt="Icono de un escudo" class="rounded-full mb-4">
+                    <div class="card-title">Antivirus y Antimalware</div>
+                    <div class="card-subtitle">Tu policía digital contra virus.</div>
+                    <div class="card-content" id="herramientas2">
+                        **Caso real:** Descargas un archivo que parece un juego, pero en realidad es un programa malicioso o **malware**. Este malware podría robar tus contraseñas y datos personales. Un antivirus es tu "policía digital" que escanea y bloquea estas amenazas antes de que infecten tu dispositivo.
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="card" onclick="toggleContent('herramientas3')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=VPN" alt="Icono de una red virtual" class="rounded-full mb-4">
+                    <div class="card-title">Redes Privadas Virtuales (VPN)</div>
+                    <div class="card-subtitle">Navega de forma segura.</div>
+                    <div class="card-content" id="herramientas3">
+                        **Caso real:** Estás en una cafetería usando una red Wi-Fi pública. Un ciberdelincuente en la misma red podría interceptar tus datos. Una VPN encripta tu conexión, haciendo que tus datos sean ilegibles para terceros y protegiendo tu privacidad.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Juegos Educativos -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">🎮</span> ¡Aprende Jugando!
+            </h2>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('juegos1')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Google+Interland" alt="Icono de un joystick" class="rounded-full mb-4">
+                    <div class="card-title">Google Interland</div>
+                    <div class="card-subtitle">Una aventura en el mundo digital.</div>
+                    <div class="card-content" id="juegos1">
+                        Un juego interactivo de Google que enseña a los niños y jóvenes sobre la seguridad digital. Aborda temas como la privacidad, el ciberacoso y la protección contra el *phishing* a través de desafíos divertidos.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('juegos2')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Juegos+de+Ciberseguridad" alt="Icono de un videojuego" class="rounded-full mb-4">
+                    <div class="card-title">Cybersecurity Games</div>
+                    <div class="card-subtitle">Simulaciones para una mente segura.</div>
+                    <div class="card-content" id="juegos2">
+                        Muchos sitios web y organizaciones, como la Agencia de Ciberseguridad de la Unión Europea (ENISA), ofrecen juegos y simulaciones para aprender sobre seguridad de forma divertida, a menudo con escenarios de la vida real.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Control Parental -->
+        <div>
+            <h2 class="text-3xl font-bold section-title">
+                <span class="icon">👨‍👩‍👧</span> Medidas de Control Parental
+            </h2>
+            <div class="section-grid">
+                <!-- Tarjeta 1 -->
+                <div class="card" onclick="toggleContent('parental1')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Control+Parental" alt="Icono de un adulto y un niño" class="rounded-full mb-4">
+                    <div class="card-title">Herramientas de Control</div>
+                    <div class="card-subtitle">Supervisa y protege la actividad.</div>
+                    <div class="card-content" id="parental1">
+                        **Caso real:** Aplicaciones como **Qustodio** o **Google Family Link** permiten a los padres supervisar la actividad en línea de sus hijos, establecer límites de tiempo de uso (por ejemplo, "no más de 2 horas al día en redes sociales") y bloquear contenido inapropiado.
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card" onclick="toggleContent('parental2')">
+                    <img src="https://placehold.co/100x100/dbeafe/4b5563?text=Comunicación" alt="Icono de un diálogo" class="rounded-full mb-4">
+                    <div class="card-title">Comunicación y Confianza</div>
+                    <div class="card-subtitle">El mejor filtro para los riesgos.</div>
+                    <div class="card-content" id="parental2">
+                        **Caso real:** Cuando un amigo en línea te pide tus datos personales o te sientes incómodo con algo que viste, la confianza con tus padres o un adulto de confianza es tu mejor defensa. Hablar sobre estos problemas evita que los pequeños incidentes se conviertan en grandes problemas de seguridad.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center text-gray-500 mt-8 text-sm">
+        Creador: Nelida Mazacote
+    </div>
+
+    <script>
+        function toggleContent(id) {
+            const content = document.getElementById(id);
+            if (content) {
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                } else {
+                    content.style.display = 'block';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
